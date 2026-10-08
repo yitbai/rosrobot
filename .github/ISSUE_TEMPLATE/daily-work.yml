@@ -26,13 +26,15 @@ body:
       description: 对应 README 技术路线里的阶段里程碑
       options:
         - 准备期
-        - M1 结构设计
-        - M2 电驱电控
-        - M3 底盘与运动学
-        - M4 URDF 与仿真
-        - M5 SLAM 建图与定位
-        - M6 Nav2 自主导航
-        - M7 哨兵决策
+        - M0 开发机环境
+        - M1 仿真环境（Gazebo）
+        - M2 仿真 SLAM
+        - M3 仿真导航
+        - M4 硬件选型与结构设计
+        - M5 电驱电控
+        - M6 实车 URDF 标定与建图
+        - M7 实车 Nav2 自主导航
+        - M8 哨兵决策（可选）
     validations:
       required: true
 

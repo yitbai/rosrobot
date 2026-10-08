@@ -29,8 +29,10 @@
 cp templates/daily-log-template.md logs/2026/2026-10-08.md
 
 # 2) 写四件事：做了什么 / 结论 / 卡点 / 明天第一件事
-# 3) 提交
-git add -A && git commit -m "docs(log): 2026-10-08 单轮 FOC 闭环调通"
+# 3) 提交（按 conventions 第 6 节：先看 git status，不要盲提）
+git status
+git add logs/2026/2026-10-08.md
+git commit -m "docs(log): 2026-10-08 单轮 FOC 闭环调通"
 ```
 
 日报的铁律：**只要产生了知识就一定写下来**，哪怕只有一行。判断标准是"三天后的我看得懂吗"。
@@ -52,13 +54,18 @@ git add -A && git commit -m "docs(log): 2026-10-08 单轮 FOC 闭环调通"
 
 ### 开一条今日 Issue
 
+**先确认 `gh` 已登录**——未登录时下面每条命令都会失败，而且 `2>/dev/null` 会把唯一的报错吞掉，看起来像"命令写错了"：
+
 ```bash
-gh label create daily 2>/dev/null      # 标签只需创建一次
-gh issue create --title "[daily] $(date +%F) 环境配置" \
-  --body-file templates/github-issue-daily.md --label daily
+gh auth status || gh auth login    # 一次性，之后一直有效
+gh label create daily --description "每日工作记录" --force   # 标签只需创建一次；--force 幂等
+cp templates/github-issue-daily.md /tmp/issue.md   # 复制出来填，不要改模板本身
+$EDITOR /tmp/issue.md                              # 替换掉 YYYY-MM-DD 等占位内容
+gh issue create --title "[daily] $(date +%F) 主题" \
+  --body-file /tmp/issue.md --label daily
 ```
 
-也可以在 GitHub 网页上选「每日工作」模板（配置在 [.github/ISSUE_TEMPLATE/daily-work.yml](../.github/ISSUE_TEMPLATE/daily-work.yml)）。
+也可以在 GitHub 网页上选「每日工作」模板（配置在 [.github/ISSUE_TEMPLATE/daily-work.yml](../.github/ISSUE_TEMPLATE/daily-work.yml)），字段与上面一致。
 
 标题格式：`[daily] YYYY-MM-DD 主题`。跨天继续的任务在标题末尾加 `(继续)`，**不要**新建 Issue。
 
