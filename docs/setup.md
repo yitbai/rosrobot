@@ -157,4 +157,4 @@ ros2 launch <pkg> <file>.launch.py        # 启动
 
 | 机器 | 角色 | OS | 内核 | ROS 2 | Gazebo | 架构 | 日期 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| t14p | 开发机（仿真） | Ubuntu 24.04.5 LTS | 7.0.0-38-generic | Jazzy（待安装） | Harmonic | amd64 | 2026-10-07 | Intel Arc 核显；30 GB 内存；415 GB 可用磁盘 |
+| t14p | 开发机（仿真） | Ubuntu 24.04.5 LTS | 7.0.0-38-generic | Jazzy（已装） | Gazebo Sim 8.15.0（Harmonic） | amd64 | 2026-10-08 | Intel Arc 核显，Mesa 25.2.8 / OpenGL 4.6，硬件渲染可用无黑屏；30 GB 内存；约 400 GB 可用磁盘 |
