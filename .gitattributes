@@ -1,0 +1,35 @@
+# 二进制大文件走 Git LFS，避免仓库体积失控。
+# 使用前先安装：sudo apt install git-lfs && git lfs install
+# 已经误提交过的文件需要迁移：git lfs migrate import --include="*.step"
+
+# ---- CAD / 三维模型 ----
+*.step   filter=lfs diff=lfs merge=lfs -text
+*.stp    filter=lfs diff=lfs merge=lfs -text
+*.iges   filter=lfs diff=lfs merge=lfs -text
+*.igs    filter=lfs diff=lfs merge=lfs -text
+*.stl    filter=lfs diff=lfs merge=lfs -text
+*.3mf    filter=lfs diff=lfs merge=lfs -text
+*.FCStd  filter=lfs diff=lfs merge=lfs -text
+*.f3d    filter=lfs diff=lfs merge=lfs -text
+*.sldprt filter=lfs diff=lfs merge=lfs -text
+*.sldasm filter=lfs diff=lfs merge=lfs -text
+*.ipt    filter=lfs diff=lfs merge=lfs -text
+*.CATPart filter=lfs diff=lfs merge=lfs -text
+
+# ---- PCB 制造文件（Gerber / 钻孔）----
+*.gbr    filter=lfs diff=lfs merge=lfs -text
+*.drl    filter=lfs diff=lfs merge=lfs -text
+*.gto    filter=lfs diff=lfs merge=lfs -text
+*.gts    filter=lfs diff=lfs merge=lfs -text
+
+# ---- 演示媒体 ----
+*.mp4    filter=lfs diff=lfs merge=lfs -text
+*.mov    filter=lfs diff=lfs merge=lfs -text
+*.gif    filter=lfs diff=lfs merge=lfs -text
+
+# ---- 文本文件统一换行 ----
+*.md     text eol=lf
+*.py     text eol=lf
+*.yaml   text eol=lf
+*.yml    text eol=lf
+*.launch text eol=lf

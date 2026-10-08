@@ -1,0 +1,100 @@
+name: 每日工作
+description: 记录当天的工作计划与结果（每天一条）
+title: "[daily] "
+labels: ["daily"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > 标题请写成 `[daily] YYYY-MM-DD 主题`，例如 `[daily] 2026-10-07 环境配置`。
+        > 开工时先填「今日目标」与「验收标准」；收工前补「结果与结论」并勾选计划项。
+        > 详细过程写到仓库 `logs/2026/YYYY-MM-DD.md`，这里放结论与链接。
+        > 规则见 `docs/workflow.md` 第 2 节。
+
+  - type: input
+    id: date
+    attributes:
+      label: 日期
+      placeholder: "2026-10-07"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: 所属阶段
+      description: 对应 README 技术路线里的阶段里程碑
+      options:
+        - 准备期
+        - M1 结构设计
+        - M2 电驱电控
+        - M3 底盘与运动学
+        - M4 URDF 与仿真
+        - M5 SLAM 建图与定位
+        - M6 Nav2 自主导航
+        - M7 哨兵决策
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: 今日目标
+      description: 一句话，具体到能判断完成与否
+      placeholder: |
+        1. 在开发机装好 ROS 2 Lyrical 并跑通 colcon build
+        2. 确认激光雷达驱动在 Lyrical 上可用
+    validations:
+      required: true
+
+  - type: textarea
+    id: plan
+    attributes:
+      label: 计划步骤
+      value: |
+        - [ ] 
+        - [ ] 
+        - [ ] 
+    validations:
+      required: false
+
+  - type: textarea
+    id: criteria
+    attributes:
+      label: 验收标准
+      description: 怎么算做完了？要可测量，不要写"尽力完成"
+      placeholder: "ros2 --version 能输出版本号；colcon build 无 error；ros2 topic hz /odom 有输出"
+    validations:
+      required: true
+
+  - type: textarea
+    id: result
+    attributes:
+      label: 结果与结论
+      description: 收工前填写。没做完也要写清卡在哪里
+      value: |
+        **实际完成：**
+
+        **结论：**
+
+        **卡点 / 风险：**
+    validations:
+      required: false
+
+  - type: input
+    id: links
+    attributes:
+      label: 相关链接
+      description: 日报、实验编号、ADR 编号、提交
+      placeholder: "logs/2026/2026-10-07.md / EXP-0001 / ADR-0002 / abc1234"
+    validations:
+      required: false
+
+  - type: textarea
+    id: tomorrow
+    attributes:
+      label: 明天第一件事
+      description: 收工前填，一句话，具体到能直接开始
+      placeholder: "确认上位机平台的 Ubuntu 26.04 镜像可得性"
+    validations:
+      required: false

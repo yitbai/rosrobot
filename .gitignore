@@ -1,0 +1,58 @@
+# ============ ROS 2 / colcon ============
+build/
+install/
+log/
+
+# ============ 编译产物 ============
+*.o
+*.a
+*.so
+*.elf
+*.bin
+*.hex
+*.map
+*.log
+
+# ============ Python ============
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ============ PlatformIO / 嵌入式 ============
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# ============ 编辑器 / 系统 ============
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# ============ 大文件：不入库，见 data/README.md ============
+*.bag
+*.bag.active
+*.db3
+*.mcap
+*.pcd
+*.ply
+*.las
+*.e57
+
+# 原始与派生数据只保留 .gitkeep 占位
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# 实验的运行数据不入库（配置、分析、结论要入库）
+experiments/*/data/*
+!experiments/*/data/.gitkeep
+
+# ============ 上游参考实现（仿真阶段本地使用，不纳入本仓库）============
+# 仿真阶段直接克隆 linorobot2 作为参考实现，它是别人的代码，不要提交进本仓库
+src/linorobot2/
+src/linorobot2_viz/
+.obsidian/workspace.json
