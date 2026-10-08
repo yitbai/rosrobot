@@ -155,8 +155,15 @@ ros2 run linorobot2_gazebo create_worlds_from_maps  # SLAM 地图 → Gazebo 世
 | 2026-10-08 | spawn | `gazebo.launch.py spawn_x:=0.5 gui:=false` → `Entity creation successful` | 10 条 ros_gz 桥全部建立；odom 起点 x=0.559 m |
 | 2026-10-08 | 话题频率 | `/clock` 98.7 Hz、`/odom/unfiltered` 100.4 Hz、`/odom`(EKF) 43.2 Hz、`/scan` 10.01 Hz | 实时因子约 0.99 |
 | 2026-10-08 | 麦轮全向 | `linear.x=0.25`→Δx=+0.475 m；`linear.y=0.25`→Δy=+0.750 m；`angular.z=0.5` 原地转 | 横移成功 = 麦轮运动学成立（插件 `gz-sim-mecanum-drive-system`） |
-| 2026-10-08 | TF | `odom → base_footprint → base_link → laser`（另有 `imu_link`、`camera_link → camera_depth_link`） | 门禁 1–3 已达成；门禁 4–5 待 SLAM 建图 |
+| 2026-10-08 | TF | `odom → base_footprint → base_link → laser`（另有 `imu_link`、`camera_link → camera_depth_link`） | 门禁 1–3 达成 |
+| 2026-10-08 | SLAM 建图 | `slam.launch.py sim:=true` 出图；驾驶一圈后 `map→odom` 漂移仅 **2.2° / 0.27 m** | 111 × 102 @ 0.05 m/pix = 5.55 m × 5.10 m；占用 379 格、已知占比 54.8% |
+| 2026-10-08 | 地图质量 | 世界真值 **9 根圆柱 9/9 匹配**（最近占用格 0.103–0.164 m ≈ 柱半径 0.15 m）；墙线为单/双格、无重复墙线 | 见下方证据图；世界是 `hexagon.dae` 六边形围栏 + 3×3 柱阵，图的"斜边"是场地本身形状，不是漂移 |
+| 2026-10-08 | 存图 | `map_saver_cli` → `sim_map_20261008.pgm` + `.yaml` | 门禁 1–5 达成；第 6 条今天未调参，故不开 EXP-0002 |
 | — | 待填写 | — | — |
+
+**证据图**：2026-10-08 实测 SLAM 地图与 `turtlebot3_world` 真值的叠加——红圈是真值柱心，全部落在实测墙线上（白=空闲、灰=未知、黑=占用）。
+
+![SLAM 地图与世界真值叠加](../assets/slam-map-2026-10-08-overlay.png)
 
 ## 10. 相关
 
